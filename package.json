@@ -1,0 +1,8 @@
+{
+  "name": "fintech-prd-generator",
+  "version": "1.0.0",
+  "description": "AI-powered fintech PRD generator",
+  "engines": {
+    "node": ">=18"
+  }
+}

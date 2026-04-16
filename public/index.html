@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD Generator — Fintech Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0e0e0e;
+      --ink-2: #3a3a3a;
+      --ink-3: #888;
+      --ink-4: #bbb;
+      --surface: #f7f6f2;
+      --white: #ffffff;
+      --accent: #1a4fff;
+      --accent-light: #e8eeff;
+      --accent-mid: #6b8fff;
+      --success: #0f7a4f;
+      --success-bg: #e6f5ee;
+      --warn: #b45309;
+      --warn-bg: #fef3e2;
+      --border: #e0ddd6;
+      --border-strong: #c8c4bb;
+      --mono: 'DM Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 56px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo-mark svg { width: 14px; height: 14px; }
+    .nav-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #c5d1ff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 4rem 2rem 3rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--ink-2);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-section:last-child { border-bottom: none; }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-label span {
+      width: 16px;
+      height: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--ink-3);
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .field-grid { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent-mid);
+      background: var(--white);
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--ink-4); }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field select { cursor: pointer; }
+
+    /* ── CHIPS ── */
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-2);
+      background: var(--white);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--accent-mid); color: var(--accent); }
+    .chip.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent-mid);
+    }
+
+    /* ── BUTTON ── */
+    .btn-generate {
+      width: 100%;
+      padding: 13px 24px;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s, transform 0.1s;
+      margin-top: 1.5rem;
+    }
+    .btn-generate:hover { opacity: 0.88; }
+    .btn-generate:active { transform: scale(0.99); }
+    .btn-generate:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-generate .arrow {
+      font-size: 16px;
+      transition: transform 0.15s;
+    }
+    .btn-generate:not(:disabled):hover .arrow { transform: translateX(3px); }
+
+    /* ── SPINNER ── */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── OUTPUT ── */
+    .output-card {
+      margin-top: 1.25rem;
+      display: none;
+    }
+    .output-card.visible { display: block; }
+    .output-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .output-meta { display: flex; align-items: center; gap: 10px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .status-pill.generating {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+    .status-pill.done {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .status-pill.error {
+      background: #fff0f0;
+      color: #b91c1c;
+    }
+    .status-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .status-pill.generating .dot { animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .output-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 320px;
+    }
+
+    .output-actions { display: flex; gap: 8px; }
+    .btn-action {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .btn-action:hover {
+      background: var(--surface);
+      border-color: var(--ink-3);
+    }
+
+    .prd-content {
+      padding: 1.5rem;
+      font-size: 13px;
+      line-height: 1.85;
+      color: var(--ink);
+      white-space: pre-wrap;
+      font-family: var(--mono);
+      min-height: 100px;
+    }
+    .prd-content.placeholder {
+      color: var(--ink-4);
+      font-style: italic;
+      font-family: var(--sans);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-4);
+      border-top: 1px solid var(--border);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 11V5l5-3 5 3v6l-5 3-5-3Z" stroke="white" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M7 2v10M2 5l5 3 5-3" stroke="white" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    prd-gen
+  </a>
+  <span class="nav-badge">fintech edition</span>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">AI-powered product management</div>
+  <h1>Write better PRDs,<br /><em>in seconds.</em></h1>
+  <p>Describe your fintech feature and get a structured, regulation-aware product requirements document — built for payments, risk, lending, and beyond.</p>
+</div>
+
+<main class="main">
+  <div class="card">
+
+    <div class="card-section">
+      <div class="section-label"><span>01</span> Feature details</div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Feature / product name</label>
+          <input type="text" id="feature" placeholder="e.g. Instant SGQR merchant onboarding" />
+        </div>
+        <div class="field">
+          <label>Product type</label>
+          <select id="product-type">
+            <option value="payments">Payments</option>
+            <option value="lending">Lending / BNPL</option>
+            <option value="risk">Risk & fraud</option>
+            <option value="kyc">KYC / onboarding</option>
+            <option value="open-banking">Open banking / API</option>
+            <option value="wallet">Digital wallet</option>
+            <option value="other">Other fintech</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Target user</label>
+          <input type="text" id="user" placeholder="e.g. SME merchants in Singapore" />
+        </div>
+        <div class="field">
+          <label>Problem being solved</label>
+          <input type="text" id="problem" placeholder="e.g. Onboarding takes 5 days, requires paper forms" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Context & constraints <span style="font-weight:400;color:var(--ink-4)">(optional)</span></label>
+        <textarea id="context" placeholder="e.g. Must comply with MAS regulations, integrate with existing core banking API, target Q3 launch, mobile-first"></textarea>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <div class="section-label"><span>02</span> Sections to include</div>
+      <div class="chips-wrap" id="section-chips">
+        <span class="chip active" data-val="overview">Overview</span>
+        <span class="chip active" data-val="problem statement">Problem statement</span>
+        <span class="chip active" data-val="goals and success metrics">Goals & success metrics</span>
+        <span class="chip active" data-val="user stories">User stories</span>
+        <span class="chip active" data-val="functional requirements">Functional requirements</span>
+        <span class="chip active" data-val="non-functional requirements">Non-functional requirements</span>
+        <span class="chip active" data-val="out of scope">Out of scope</span>
+        <span class="chip active" data-val="risks and open questions">Risks & open questions</span>
+        <span class="chip" data-val="technical considerations">Technical considerations</span>
+        <span class="chip" data-val="regulatory and compliance notes">Regulatory & compliance</span>
+        <span class="chip" data-val="suggested phased timeline">Suggested timeline</span>
+        <span class="chip" data-val="stakeholder map">Stakeholder map</span>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <button class="btn-generate" id="gen-btn" onclick="generatePRD()">
+        <span id="btn-label">Generate PRD</span>
+        <span class="arrow" id="btn-arrow">→</span>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="card output-card" id="output-card">
+    <div class="output-header">
+      <div class="output-meta">
+        <span class="status-pill generating" id="status-pill">
+          <span class="dot"></span>
+          <span id="status-text">Generating</span>
+        </span>
+        <span class="output-title" id="output-title">—</span>
+      </div>
+      <div class="output-actions">
+        <button class="btn-action" id="copy-btn" onclick="copyPRD()">Copy</button>
+        <button class="btn-action" onclick="downloadPRD()">Download .txt</button>
+      </div>
+    </div>
+    <div class="prd-content" id="prd-output"></div>
+  </div>
+</main>
+
+<footer>
+  Built with Claude · <a href="https://anthropic.com" target="_blank">Anthropic</a>
+</footer>
+
+<script>
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => chip.classList.toggle('active'));
+  });
+
+  function getActiveSections() {
+    return [...document.querySelectorAll('#section-chips .chip.active')]
+      .map(c => c.dataset.val).join(', ');
+  }
+
+  async function generatePRD() {
+    const feature = document.getElementById('feature').value.trim();
+    const productType = document.getElementById('product-type').value;
+    const user = document.getElementById('user').value.trim();
+    const problem = document.getElementById('problem').value.trim();
+    const context = document.getElementById('context').value.trim();
+    const sections = getActiveSections();
+
+    if (!feature || !user || !problem) {
+      alert('Please fill in the feature name, target user, and problem statement.');
+      return;
+    }
+
+    const outputCard = document.getElementById('output-card');
+    const prdOutput = document.getElementById('prd-output');
+    const statusPill = document.getElementById('status-pill');
+    const statusText = document.getElementById('status-text');
+    const outputTitle = document.getElementById('output-title');
+    const genBtn = document.getElementById('gen-btn');
+    const btnLabel = document.getElementById('btn-label');
+    const btnArrow = document.getElementById('btn-arrow');
+
+    outputCard.classList.add('visible');
+    prdOutput.textContent = '';
+    prdOutput.classList.remove('placeholder');
+    statusPill.className = 'status-pill generating';
+    statusText.textContent = 'Generating';
+    outputTitle.textContent = feature;
+    genBtn.disabled = true;
+    btnLabel.textContent = 'Generating';
+    btnArrow.innerHTML = '<div class="spinner"></div>';
+
+    const prompt = `You are a senior product manager specialising in fintech and payments. Write a professional, structured PRD for the following:
+
+Feature / product: ${feature}
+Product type: ${productType}
+Target user: ${user}
+Problem being solved: ${problem}
+${context ? `Context & constraints: ${context}` : ''}
+
+Include ONLY these sections (in this order): ${sections}
+
+Formatting rules:
+- Each section heading in ALL CAPS followed by a colon and a blank line
+- Use bullet points (–) for lists
+- User stories as: "Given [context], when [action], then [outcome]"
+- Be specific and include fintech-relevant details: regulatory considerations, integration touch-points, security, data handling, edge cases
+- Keep total length under 900 words but make every word count
+- No preamble, no sign-off — just the PRD`;
+
+    try {
+      const response = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'API error');
+      }
+
+      prdOutput.textContent = data.result;
+      statusPill.className = 'status-pill done';
+      statusText.textContent = 'Done';
+    } catch (err) {
+      prdOutput.textContent = 'Error: ' + (err.message || 'Something went wrong. Check your API key configuration.');
+      statusPill.className = 'status-pill error';
+      statusText.textContent = 'Error';
+    }
+
+    genBtn.disabled = false;
+    btnLabel.textContent = 'Regenerate';
+    btnArrow.textContent = '→';
+  }
+
+  function copyPRD() {
+    const text = document.getElementById('prd-output').textContent;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1800);
+    });
+  }
+
+  function downloadPRD() {
+    const text = document.getElementById('prd-output').textContent;
+    const title = document.getElementById('output-title').textContent || 'prd';
+    if (!text) return;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = title.toLowerCase().replace(/\s+/g, '-') + '-prd.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
